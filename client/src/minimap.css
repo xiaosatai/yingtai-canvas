@@ -1,0 +1,161 @@
+.minimap,
+.map-toggle {
+  position: absolute;
+  z-index: var(--layer-tool);
+  right: 22px;
+  cursor: default;
+}
+.minimap {
+  /* Reserve the existing 818px composer and its gutters on desktop. */
+  width: clamp(162px, calc(50% - 442px), 214px);
+  bottom: 72px;
+  padding: 4px 6px 6px;
+}
+.map-toolbar.row {
+  gap: 0;
+  margin-bottom: 3px;
+}
+.map-toolbar > span {
+  padding-left: 4px;
+  margin-right: auto;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.map-toolbar .tool {
+  width: 26px;
+  height: 27px;
+  color: var(--ink);
+}
+.map-toolbar svg {
+  width: 15px;
+  height: 15px;
+}
+.map-toggle.row {
+  bottom: 24px;
+  right: 68px;
+  gap: 6px;
+  font-size: 0.8125rem;
+  border-radius: 9px;
+  height: 36px;
+  padding: 0 11px;
+  cursor: pointer;
+}
+.map-toggle:hover {
+  color: var(--strong);
+  background: var(--wash);
+}
+.map-navigator {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 5;
+  background: var(--canvas);
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+}
+.map-navigator:not(:disabled):active {
+  cursor: grabbing;
+  scale: none;
+}
+.map-navigator svg {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.map-navigator rect {
+  vector-effect: non-scaling-stroke;
+  fill: var(--control-line);
+  stroke: var(--muted);
+  stroke-width: 0.8;
+}
+.map-navigator .map-region {
+  fill: var(--line);
+  stroke: var(--control-line);
+}
+.map-navigator .map-region[data-folded] {
+  fill: var(--muted);
+}
+.map-navigator [data-map-node='text'] rect {
+  fill: var(--surface);
+}
+.map-navigator [data-map-node='draft'] rect {
+  fill: var(--surface);
+  stroke-dasharray: 3 2;
+}
+.map-navigator [data-map-frame] {
+  fill: var(--wash);
+  stroke: var(--primary);
+  stroke-dasharray: 2 2;
+  stroke-width: 1.5;
+}
+.map-navigator rect[data-selected] {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 2.5;
+}
+.map-navigator .map-halo {
+  fill: none;
+  stroke: var(--surface);
+  stroke-width: 3.5;
+}
+.map-navigator .map-viewport {
+  fill: color-mix(in oklch, var(--ring) 8%, transparent);
+  stroke: var(--primary);
+  stroke-width: 1.5;
+}
+.map-navigator:is(:hover, :focus-visible) .map-viewport {
+  stroke-width: 2;
+}
+@container (max-width: 1010px) {
+  .map-toggle.row {
+    bottom: 13px;
+  }
+  .minimap {
+    right: 12px;
+    top: 72px;
+    bottom: auto;
+    width: 192px;
+  }
+  .map-toolbar .tool {
+    width: 33px;
+    height: 33px;
+  }
+}
+@container (max-width: 610px) {
+  .map-toggle.row {
+    right: 58px;
+  }
+}
+@container (max-width: 320px) {
+  .map-toggle span {
+    display: none;
+  }
+}
+/* A short landscape window has room beside the zoom controls, not above the composer. */
+@media (max-height: 610px) {
+  @container (max-width: 1010px) {
+    .minimap {
+      top: auto;
+      bottom: 13px;
+      right: 62px;
+      width: min(212px, calc(100% - 250px));
+      height: 38px;
+      display: flex;
+      flex-direction: row-reverse;
+      gap: 3px;
+      padding: 2px;
+    }
+    .map-navigator {
+      min-width: 0;
+      height: 32px;
+    }
+    .map-toolbar.row {
+      margin: 0;
+    }
+    .map-toolbar > :not(:last-child) {
+      display: none;
+    }
+  }
+}

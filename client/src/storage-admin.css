@@ -1,0 +1,180 @@
+.storage-admin {
+  display: grid;
+  min-width: 0;
+  gap: 1rem;
+  font-size: 0.875rem;
+  --storage-line: color-mix(in oklch, var(--line) 72%, var(--muted));
+  --storage-muted: color-mix(in oklch, var(--muted) 85%, var(--ink));
+}
+.storage-admin :is(h3, h4, p, ul) {
+  margin: 0;
+}
+.storage-admin h4 {
+  font-size: 0.9375rem;
+  font-weight: 650;
+}
+.storage-admin p {
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+.storage-section {
+  display: grid;
+  gap: 0.75rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+.storage-row,
+.storage-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.storage-row {
+  justify-content: space-between;
+}
+.storage-top {
+  align-items: start;
+}
+.storage-actions {
+  justify-content: flex-end;
+}
+.storage-admin .storage-help,
+.storage-admin .storage-profile-info p,
+.storage-admin .storage-runs p {
+  color: var(--storage-muted);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+.storage-current {
+  display: inline-block;
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 650;
+  background: var(--wash);
+  border-radius: 1rem;
+  margin-left: 0.4rem;
+  padding: 0.13rem 0.52rem;
+}
+.storage-totals {
+  font-variant-numeric: tabular-nums;
+}
+.storage-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.storage-admin label {
+  min-width: 0;
+  display: grid;
+  gap: 0.32rem;
+  font-weight: 550;
+}
+.storage-admin :is(input:not([type='checkbox']), select) {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.38rem;
+  padding: 0.34rem 0.6rem;
+  border: 1px solid var(--storage-line);
+  border-radius: 7px;
+  color: var(--ink);
+  background: var(--surface);
+  font: inherit;
+  font-weight: 400;
+}
+.storage-admin input::placeholder {
+  color: var(--storage-muted);
+  opacity: 1;
+}
+.storage-admin label.storage-check {
+  display: flex;
+  align-items: center;
+}
+.storage-check input {
+  accent-color: var(--primary);
+}
+.storage-wide {
+  grid-column: 1 / -1;
+}
+.storage-admin :is(.storage-profiles, .storage-runs) {
+  list-style: none;
+  padding: 0;
+}
+.storage-profiles li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 0.65rem;
+  row-gap: 0.5rem;
+  padding: 0.65rem 0;
+}
+.storage-profiles li + li,
+.storage-runs li + li {
+  border-top: 1px solid var(--line);
+}
+.storage-profile-info {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.storage-form,
+.storage-preview,
+.storage-delete,
+.storage-feedback,
+.storage-skeleton {
+  background: var(--surface-2, var(--canvas));
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.75rem;
+}
+.storage-form,
+.storage-form fieldset,
+.storage-preview,
+.storage-preview form {
+  display: grid;
+  gap: 0.75rem;
+}
+.storage-form fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.storage-delete {
+  width: 100%;
+}
+.storage-cleanup-picker {
+  align-items: end;
+  justify-content: flex-start;
+}
+.storage-cleanup-picker label {
+  width: min(100%, 11rem);
+}
+.storage-admin summary {
+  width: fit-content;
+  font-weight: 550;
+  cursor: pointer;
+  padding-block: 0.32rem;
+}
+.storage-runs li {
+  padding: 0.58rem 0;
+}
+.storage-feedback.storage-error {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.storage-admin :is(button, input, select, summary):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.storage-admin button:enabled:hover {
+  filter: brightness(0.94);
+}
+@media (max-width: 560px) {
+  .storage-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .storage-actions {
+    justify-content: flex-start;
+  }
+}

@@ -1,0 +1,78 @@
+.vr-current,
+.vr-notes,
+.vr-addresses {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.4rem;
+}
+.vr-current {
+  border-block: 1px solid var(--line);
+  padding-block: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+.vr-options {
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.vr-options legend {
+  font-weight: 550;
+  padding: 0;
+  margin-block-end: 0.5rem;
+}
+.vr-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.st-dialog .vr-modes input[type='radio'] {
+  width: 1rem;
+  min-height: 0;
+  padding: 0;
+}
+.st-dialog .vr-admin input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+.vr-addresses summary {
+  width: fit-content;
+  padding-block: 0.4rem;
+  color: var(--primary);
+  cursor: pointer;
+  font-weight: 550;
+}
+.vr-addresses summary:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.st-dialog .vr-addresses ul {
+  padding-inline-start: 1.25rem;
+}
+.vr-profile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.25rem 1rem;
+}
+.vr-profile label {
+  flex: 1 1 14rem;
+}
+.vr-admin :is(button, code) {
+  white-space: normal;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.vr-footer {
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+.vr-footer .ac-actions {
+  margin-inline-start: auto;
+  justify-content: flex-end;
+}
+@media (max-width: 32rem) {
+  .vr-modes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

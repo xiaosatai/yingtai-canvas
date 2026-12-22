@@ -1,0 +1,549 @@
+.studio .composer {
+  width: min(818px, calc(100% - 388px));
+  min-width: min(650px, 96%);
+}
+.studio .draw-actions {
+  gap: 6px;
+  position: relative;
+}
+.dm-trigger,
+.dm-heading button,
+.draw-context button,
+.dm-total,
+.dm-switch-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+.dm-trigger {
+  background: var(--pale);
+  border: 1px solid transparent;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 7px;
+  color: var(--ink);
+  flex: none;
+}
+.dm-trigger em {
+  font-style: normal;
+}
+.model-choice em {
+  font-weight: 400;
+  color: var(--muted);
+  margin-right: 7px;
+  padding-right: 7px;
+  border-right: 1px solid var(--control-line);
+}
+.dm-trigger svg,
+.dm-heading svg,
+.model-row svg,
+.dm-search svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+.dm-trigger > span + svg {
+  width: 12px;
+  height: 12px;
+  color: var(--muted);
+}
+.model-choice {
+  min-width: 90px;
+  max-width: 260px;
+  flex: 0 1 auto;
+  font-weight: 550;
+}
+.model-choice span,
+.size-choice span,
+.model-row strong,
+.model-row span small,
+.draft-params {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.model-choice > svg:first-child {
+  color: var(--strong);
+}
+.studio .draw-actions .dm-trigger:not(:disabled):hover,
+.dm-trigger:is([aria-expanded='true'], [aria-checked='true'], [aria-pressed='true']) {
+  color: var(--strong);
+  border-color: color-mix(in oklab, var(--ring) 50%, var(--line));
+  background: var(--wash);
+}
+.dm-status {
+  font-size: 0.78rem;
+  line-height: 1.4;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 1px 0 10px;
+  padding-left: 3px;
+  color: var(--muted);
+}
+.dm-status button,
+.dm-heading button,
+.draw-context button {
+  font-size: 0.78rem;
+  color: var(--strong);
+  white-space: nowrap;
+  font-weight: 550;
+}
+.dm-status button:hover,
+.dm-heading button:hover,
+.draw-context button:hover {
+  text-decoration: underline;
+}
+.draw-actions .counter,
+.studio .draw-actions .run {
+  flex: none;
+}
+.draw-actions .counter button:not(.tool) {
+  height: 32px;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8125rem;
+}
+.studio .draw-actions .run {
+  padding-inline: 14px;
+  min-width: 87px;
+  gap: 7px;
+}
+.drawing-menu.float {
+  position: absolute;
+  z-index: 8;
+  left: -5px;
+  bottom: calc(100% + 12px);
+  width: min(354px, 98%);
+  box-shadow:
+    var(--float-shadow),
+    0 5px 28px var(--shadow-color);
+  border: 1px solid var(--control-line);
+  border-radius: 13px;
+  color: var(--ink);
+  padding: 7px;
+  display: flex;
+  flex-direction: column;
+  max-height: min(610px, calc(100dvh - 190px));
+  overflow: hidden;
+}
+.dm-heading {
+  padding: 9px 9px 12px;
+  font-size: 0.925rem;
+}
+.dm-search {
+  margin: 0 6px 6px;
+  padding: 6px 9px;
+  gap: 7px;
+  background: var(--pale);
+  border-radius: 7px;
+  color: var(--muted);
+}
+.dm-search input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: none;
+  font-size: 0.8125rem;
+}
+.dm-list {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.dm-list > p {
+  font-size: 0.813rem;
+  padding: 20px 12px;
+}
+.dm-list section > small {
+  margin: 6px 10px;
+  letter-spacing: 0.02em;
+}
+.dm-list section + section {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+.model-menu .model-row {
+  padding: 9px 10px;
+  width: 100%;
+  text-align: left;
+  gap: 12px;
+  border-radius: 7px;
+  color: var(--ink);
+}
+.model-row span {
+  min-width: 0;
+  flex: 1;
+}
+.model-row strong {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 550;
+}
+.model-row svg {
+  color: var(--muted);
+}
+.model-row small {
+  margin-top: 3px;
+  font-size: 0.75rem;
+  line-height: 1.25;
+}
+.model-row:first-child {
+  margin-top: 4px;
+}
+.model-row:hover {
+  background: var(--pale);
+}
+.model-row[aria-pressed='true'] {
+  background: var(--wash);
+  color: var(--strong);
+}
+.model-row[aria-pressed='true'] svg {
+  color: var(--primary);
+}
+.drawing-menu.level-menu {
+  left: clamp(0px, calc(100% - 334px), 185px);
+  width: min(330px, 100%);
+  gap: 10px;
+  padding: 14px;
+  font-size: 0.875rem;
+}
+.level-menu .levels button {
+  padding: 8px 2px;
+}
+.level-menu .levels small {
+  font-size: 0.68rem;
+  line-height: 1.25;
+  margin-top: 3px;
+}
+.studio .draw-options {
+  font-size: 0.8125rem;
+  padding-bottom: 8px;
+  user-select: none;
+}
+.draw-options fieldset {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.studio aside:has(.draw-options) {
+  width: min(358px, 39vw);
+}
+.draw-context,
+.draw-section {
+  display: grid;
+  gap: 8px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+.draw-context {
+  padding: 0 0 13px;
+  gap: 5px;
+}
+.draw-context strong {
+  font-size: 0.925rem;
+  max-width: 74%;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.draw-section h3 {
+  font-size: 0.84375rem;
+  margin: 0;
+  font-weight: 600;
+}
+.draw-section > .row > small {
+  font-variant-numeric: tabular-nums;
+}
+.draw-section small,
+.draw-context small {
+  font-size: 0.77rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.dm-group,
+.draw-ratios {
+  display: grid;
+  gap: 5px;
+  grid-template-columns: repeat(auto-fit, minmax(66px, 1fr));
+}
+.dm-group.two {
+  grid-template-columns: repeat(2, 1fr);
+}
+.dm-group.three {
+  grid-template-columns: repeat(3, 1fr);
+}
+.dm-group.four,
+.draw-ratios {
+  grid-template-columns: repeat(4, 1fr);
+}
+.dm-group.five,
+.draw-ratios.wide-grid {
+  grid-template-columns: repeat(5, 1fr);
+}
+.dm-group button,
+.draw-ratios button {
+  min-height: 32px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  min-width: 0;
+  font-size: 0.8rem;
+  background: var(--surface);
+  font-variant-numeric: tabular-nums;
+}
+.draw-ratios button {
+  display: grid;
+  place-items: center;
+  gap: 2px;
+  padding: 6px 0 4px;
+  font-size: 0.75rem;
+}
+.draw-ratios button span {
+  height: 21px;
+  display: grid;
+  place-items: center;
+}
+.draw-ratios i {
+  display: block;
+  border: 1.4px solid currentColor;
+  border-radius: 2px;
+}
+.draw-ratios button svg {
+  width: 19px;
+  height: 19px;
+}
+.dm-group button:not(:disabled):hover,
+.draw-ratios button:not(:disabled):hover {
+  border-color: var(--control-line);
+  background: var(--pale);
+}
+.studio :is(.draw-ratios, .dm-group) button[aria-pressed='true'] {
+  background: var(--wash);
+  border-color: var(--ring);
+  color: var(--strong);
+  font-weight: 600;
+}
+.drawing-switch {
+  display: flex;
+  align-items: center;
+  padding: 2px;
+  background: var(--muted);
+  border-radius: 10px;
+  width: 33px;
+  height: 19px;
+  flex: none;
+}
+.drawing-switch i {
+  display: block;
+  background: var(--surface);
+  border-radius: 50%;
+  width: 15px;
+  height: 15px;
+}
+.drawing-switch[aria-checked='true'] {
+  background: var(--primary);
+}
+.drawing-switch[aria-checked='true'] i {
+  margin-left: auto;
+  background: var(--on-primary);
+}
+.pixel-fields {
+  display: grid;
+  gap: 7px;
+  margin-top: 3px;
+}
+.pixel-fields .row > label {
+  font-size: 0.75rem;
+  color: var(--muted);
+  gap: 8px;
+}
+.px-unit {
+  flex: 1;
+  min-width: 0;
+}
+.px-unit + .px-unit {
+  flex: 1 1 32px;
+}
+.px-pair .px-unit label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding-left: 10px;
+  background: var(--pale);
+}
+.studio .draw-options .px-unit input {
+  min-width: 0;
+  flex: 1;
+  max-width: 100%;
+  height: 31px;
+  border: 0;
+  background: none;
+  padding: 4px;
+  font-size: 0.8125rem;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.px-unit .tool svg {
+  width: 15px;
+  height: 15px;
+}
+.studio .dm-total input {
+  width: 54px;
+  height: 28px;
+  padding: 3px 5px;
+  text-align: center;
+  font-size: 0.8125rem;
+}
+.dm-total {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.dm-default {
+  width: 100%;
+  margin-top: 14px;
+  font-size: 0.8rem;
+}
+.studio .piece .draft-card .draft-params {
+  max-width: 100%;
+  font-size: 0.76em;
+  color: var(--strong);
+  font-weight: 550;
+  flex-shrink: 0;
+}
+.studio .piece[data-alpha='true'] > img {
+  background-color: var(--surface);
+  background-image: conic-gradient(var(--line) 25%, transparent 0 50%, var(--line) 0 75%, transparent 0);
+  background-size: calc(18px * var(--inv)) calc(18px * var(--inv));
+}
+@container (max-width:1170px) {
+  .studio .composer {
+    width: calc(100% - 394px);
+    min-width: min(620px, 94%);
+  }
+  .dm-trigger {
+    padding-inline: 7px;
+  }
+  .model-choice em {
+    display: none;
+  }
+  .dm-trigger > span + svg {
+    display: none;
+  }
+  .studio .draw-actions .run {
+    min-width: 66px;
+    padding-inline: 9px;
+  }
+}
+@container (max-width:1010px) {
+  .studio .composer {
+    width: min(789px, 95%);
+  }
+  .draw-actions .dm-trigger {
+    gap: 4px;
+  }
+}
+@container (max-width:785px) {
+  .dm-trigger em,
+  .dm-trigger > span + svg {
+    display: none;
+  }
+  .studio .draw-actions .run {
+    padding-inline: 9px;
+    min-width: 68px;
+  }
+  .studio .composer {
+    padding: 10px;
+  }
+  .dm-trigger {
+    padding-inline: 6px;
+  }
+  .draw-actions .counter .tool {
+    width: 23px;
+  }
+  .studio .draw-actions {
+    gap: 4px;
+  }
+  .model-choice {
+    max-width: 185px;
+  }
+}
+@container (max-width:645px) {
+  .studio .draw-actions {
+    flex-wrap: wrap;
+  }
+  .size-choice svg,
+  .level-choice svg,
+  .drawing-menu .model-row > svg:first-child {
+    display: none;
+  }
+  .studio .draw-actions .run svg {
+    display: none;
+  }
+  .studio .draw-actions .run {
+    font-size: 0.82rem;
+  }
+  .draw-actions .model-choice {
+    max-width: 145px;
+  }
+  .draw-actions .dm-trigger {
+    font-size: 0.75rem;
+  }
+}
+@media (max-width: 740px) {
+  .studio aside:has(.draw-options) {
+    width: min(358px, 92vw);
+  }
+}
+.draw-actions .dm-trigger.size-choice {
+  max-width: 155px;
+}
+.draw-options .px-pair {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 0;
+}
+.draw-options .px-pair .px-unit label {
+  flex: 1;
+}
+.draw-options .px-unit + .px-unit {
+  gap: 0;
+}
+.studio .stage-wrap:has(.dm-status) .toast {
+  bottom: 239px;
+}
+.studio .draft-params {
+  font-variant-numeric: tabular-nums;
+}
+.draw-context select {
+  max-width: 100%;
+  min-width: 0;
+  text-overflow: ellipsis;
+  font-weight: 550;
+}
+.studio .draft-card button.draft-params {
+  margin: 0;
+  line-height: 1.5;
+  padding: 0 0.35em;
+  background: none;
+  text-decoration: underline;
+  text-decoration-color: var(--control-line);
+  text-underline-offset: 0.2em;
+}
+.studio .draft-card button.draft-params:hover {
+  background: var(--wash);
+  outline: none;
+}
+.studio .piece .draft-card:has(.draft-params) {
+  gap: 0.37em;
+  padding: 0.65em;
+}
+.studio .piece .draft-card:has(.draft-params) button.row {
+  margin-top: 0;
+}

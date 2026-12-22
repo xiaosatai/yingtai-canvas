@@ -1,0 +1,17 @@
+[Unit]
+Description=Yingtai Canvas (loopback only)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/yingtai-canvas
+ExecStart=%h/yingtai-canvas/yingtai start
+Restart=on-failure
+RestartSec=8s
+TimeoutStopSec=120s
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=default.target

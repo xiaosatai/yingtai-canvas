@@ -1,0 +1,223 @@
+.studio .piece .video-card {
+  gap: 0.48em;
+  background: linear-gradient(150deg, var(--wash), var(--surface) 56%);
+  border-color: var(--ring);
+}
+.video-card > .row:first-child {
+  font-size: 0.88em;
+  font-weight: 600;
+  color: var(--strong);
+}
+.studio .composer.video-composer {
+  width: min(744px, calc(100% - 28px));
+  min-width: 0;
+}
+.video-controls {
+  display: grid;
+  grid-template-columns: minmax(132px, 1fr) 100px 84px 86px 72px auto;
+  gap: 6px;
+  align-items: center;
+}
+.video-controls select,
+.video-channel {
+  background: var(--pale);
+  color: var(--ink);
+  border: 0;
+  font-size: 0.8125rem;
+  padding: 0 5px;
+  min-width: 0;
+  height: 36px;
+  border-radius: 7px;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.video-channel {
+  display: flex;
+  align-items: center;
+  padding: 0 3px 0 9px;
+  color: var(--strong);
+}
+.video-channel select {
+  flex: 1;
+  font-weight: 600;
+}
+.video-controls .run {
+  white-space: nowrap;
+  gap: 6px;
+  padding: 7px 12px;
+}
+.video-profile-notice {
+  display: block;
+  margin-top: 5px;
+  overflow-wrap: anywhere;
+}
+.clip-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(var(--inv));
+  background: var(--surface);
+  color: var(--strong);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow: var(--float-shadow);
+  font-size: 20px;
+}
+.clip-play:hover {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.job-photos video {
+  width: 100%;
+  max-height: 200px;
+  grid-column: 1/-1;
+  border-radius: 6px;
+}
+.popup:has(.video-player) {
+  width: min(900px, 94vw);
+  padding: 16px;
+  max-height: 94dvh;
+}
+.video-player {
+  width: 100%;
+  display: block;
+  max-height: calc(94dvh - 152px);
+  border-radius: 7px;
+  margin-bottom: 12px;
+  background: var(--pale);
+}
+.video-player + .row small {
+  overflow-wrap: anywhere;
+}
+.video-player + .row .btn {
+  flex: none;
+}
+.video-review strong {
+  overflow-wrap: anywhere;
+}
+.video-links,
+.video-links > div:not(.row) {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.video-links > div:not(.row) {
+  max-height: 21dvh;
+  overflow: auto;
+  padding: 2px;
+}
+.video-links label {
+  display: grid;
+  grid-template-columns: 3em minmax(0, 1fr);
+  align-items: center;
+  font-size: 0.8125rem;
+}
+.video-links input {
+  min-width: 0;
+  width: 100%;
+}
+.video-relay-note {
+  display: grid;
+  gap: 5px;
+  border-inline-start: 3px solid var(--ring);
+  padding-inline-start: 12px;
+}
+.video-links small,
+.video-relay-note small {
+  line-height: 1.5;
+}
+.video-relay-note .relay-switch {
+  justify-self: start;
+  padding: 4px 0;
+  font-size: 0.8125rem;
+  color: var(--primary);
+}
+.video-relay-note .relay-switch:hover {
+  text-decoration: underline;
+}
+.video-review [role='alert'] {
+  color: var(--danger);
+}
+.video-review p {
+  white-space: pre-wrap;
+  overflow: auto;
+  max-height: 23dvh;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+  background: var(--pale);
+  border-radius: 8px;
+  padding: 12px;
+}
+.video-review .row {
+  overflow: auto;
+}
+.video-review figure {
+  margin: 0;
+  flex: none;
+  font-size: 0.75rem;
+  text-align: center;
+  color: var(--muted);
+}
+.video-review img {
+  width: 62px;
+  height: 62px;
+  object-fit: contain;
+  border-radius: 6px;
+  margin-bottom: 4px;
+  background: var(--pale);
+}
+.studio a:is(.btn, .soft) {
+  white-space: nowrap;
+  text-decoration: none;
+}
+.studio a.soft {
+  color: var(--ink);
+}
+@container (max-width: 720px) {
+  .video-controls {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  }
+  .video-channel {
+    grid-column: span 3;
+  }
+  .video-controls .run {
+    width: 100%;
+  }
+  .studio .stage-wrap:has(.video-composer) .ref-caption {
+    display: none;
+  }
+  .studio .stage-wrap:has(.video-composer) .rail {
+    top: calc(50% - 82px);
+    max-height: max(94px, calc(100% - 304px));
+  }
+  .studio .stage-wrap:has(.video-composer) .toast {
+    bottom: 244px;
+  }
+  .studio .composer.video-composer {
+    bottom: 10px;
+  }
+}
+@container (max-width: 419px) {
+  .video-composer .ref-sequence {
+    flex-wrap: wrap;
+    max-height: 69px;
+  }
+  .video-composer .ref-chip {
+    gap: 0;
+    padding: 1px;
+  }
+  .video-composer .ref-chip img {
+    width: 23px;
+    height: 23px;
+  }
+  .video-composer .ref-mention {
+    padding: 0;
+    gap: 3px;
+  }
+  .video-composer .ref-tray {
+    gap: 4px;
+  }
+}

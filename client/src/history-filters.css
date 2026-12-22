@@ -1,0 +1,20 @@
+.history-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+.history-filters button {
+  min-height: 32px;
+  padding: 4px 12px;
+  border-radius: 7px;
+  color: var(--ink);
+}
+.history-filters button:hover {
+  background: var(--pale);
+}
+.history-filters button[aria-pressed='true'] {
+  background: var(--wash);
+  color: var(--strong);
+  font-weight: 600;
+}

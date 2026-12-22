@@ -1,0 +1,174 @@
+.region-bounds,
+.region-toolbar {
+  --region-tone: oklch(0.58 0.028 245);
+}
+[data-tone='blue']:is(.region-bounds, .region-toolbar) {
+  --region-tone: oklch(0.59 0.15 254);
+}
+[data-tone='teal']:is(.region-bounds, .region-toolbar) {
+  --region-tone: oklch(0.58 0.12 165);
+}
+[data-tone='amber']:is(.region-bounds, .region-toolbar) {
+  --region-tone: oklch(0.68 0.14 75);
+}
+[data-tone='rose']:is(.region-bounds, .region-toolbar) {
+  --region-tone: oklch(0.61 0.14 15);
+}
+[data-tone='violet']:is(.region-bounds, .region-toolbar) {
+  --region-tone: oklch(0.59 0.15 306);
+}
+
+.region-bounds {
+  position: absolute;
+  pointer-events: none;
+  border: calc(1px * var(--inv)) solid color-mix(in oklch, var(--region-tone) 51%, transparent);
+  border-radius: calc(10px * var(--inv));
+  background: color-mix(in oklch, var(--region-tone) 9%, transparent);
+}
+.region-bounds[data-active] {
+  border-color: var(--ring);
+  background: color-mix(in oklch, var(--region-tone) 14%, transparent);
+}
+
+.region-toolbar {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  padding: 2px;
+  color: var(--ink);
+  border-radius: 7px;
+  border: 1px solid color-mix(in oklch, var(--region-tone) 50%, var(--line));
+  background: color-mix(in oklch, var(--surface) 93%, var(--region-tone));
+}
+.region-toolbar[data-folded] {
+  background: color-mix(in oklch, var(--surface) 85%, var(--region-tone));
+}
+.region-toolbar[data-active] {
+  border-color: var(--ring);
+}
+.region-toolbar[data-open] {
+  z-index: var(--layer-fly);
+}
+.region-toolbar[aria-hidden='true'] {
+  pointer-events: none;
+}
+.region-name {
+  display: flex;
+  flex: 1;
+  gap: 6px;
+  align-items: center;
+  min-width: 0;
+  height: 100%;
+  padding-inline: 5px;
+  border-radius: 5px;
+  cursor: grab;
+  text-align: left;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.grabbing .region-name,
+.region-name:active {
+  cursor: grabbing;
+}
+.region-toolbar[data-locked] .region-name {
+  cursor: pointer;
+}
+.region-name span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.region-toolbar:not([data-folded]) {
+  min-width: min(278px, 85%);
+}
+.region-name small {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.region-controls {
+  display: flex;
+  flex: none;
+}
+.region-controls .tool {
+  flex: none;
+  width: 28px;
+  height: 28px;
+}
+.region-name:hover:not(:disabled),
+.region-controls .tool[aria-expanded='true']:hover {
+  background: var(--pale);
+}
+
+.region-settings {
+  position: absolute;
+  top: calc(100% + 6px);
+  width: 232px;
+  max-width: calc(100vw - 12px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  gap: 8px;
+  padding: 9px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  box-shadow: var(--float-shadow);
+  font-size: 0.8125rem;
+  cursor: default;
+}
+.region-settings[data-up] {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+.region-settings form {
+  display: flex;
+  gap: 5px;
+  align-items: end;
+}
+.region-settings form label {
+  display: grid;
+  flex: 1;
+  gap: 4px;
+  min-width: 0;
+}
+.region-color {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.region-settings input,
+.region-settings select {
+  min-width: 0;
+  padding: 4px 7px;
+  background: var(--surface);
+  border: 1px solid var(--control-line);
+  border-radius: 6px;
+}
+.region-settings input {
+  user-select: text;
+  touch-action: manipulation;
+}
+.region-settings form .btn {
+  min-height: 29px;
+  padding: 2px 7px;
+}
+.region-actions {
+  display: grid;
+  padding-top: 4px;
+  border-top: 1px solid var(--line);
+}
+.region-actions button {
+  padding: 5px 6px;
+  text-align: left;
+  border-radius: 5px;
+}
+.region-actions button:hover:not(:disabled) {
+  background: var(--pale);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .region-toolbar button {
+    transition: none;
+  }
+}

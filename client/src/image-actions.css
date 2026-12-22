@@ -1,0 +1,78 @@
+.ia-tools {
+  display: grid;
+  gap: 18px;
+}
+.ia-tools .ia-head {
+  gap: 12px;
+  text-align: left;
+  max-width: 100%;
+  min-width: 0;
+}
+.ia-head img {
+  width: 66px;
+  height: 55px;
+  object-fit: contain;
+  background: var(--pale);
+  border-radius: 6px;
+}
+.ia-head span {
+  flex: 1;
+  min-width: 0;
+}
+.ia-head strong {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ia-tools h3 {
+  font-size: 0.8125rem;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.ia-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.ia-grid button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px;
+  min-height: 39px;
+  border-radius: 7px;
+  font-size: 0.8125rem;
+  background: var(--pale);
+  color: var(--ink);
+}
+.ia-grid button:not(:disabled):hover {
+  background: var(--wash);
+  color: var(--strong);
+}
+.ia-grid button svg {
+  width: 17px;
+  height: 17px;
+}
+.ia-tools > small {
+  margin-top: -9px;
+}
+.ia-original {
+  padding: 10px;
+  background: var(--pale);
+  border-radius: 8px;
+  display: grid;
+  gap: 5px;
+  overflow-wrap: anywhere;
+  font-size: 0.8rem;
+}
+.ia-original p {
+  white-space: pre-wrap;
+  max-height: 160px;
+  overflow: auto;
+  user-select: text;
+}
+.ia-angle input[type='range'] {
+  accent-color: var(--primary);
+}

@@ -1,0 +1,73 @@
+/* The zoomed image and all mask layers share the same clipped coordinate space. */
+.lab-mask-view {
+  overflow: hidden;
+  touch-action: none;
+}
+
+.lab-mask-view:focus-visible {
+  outline-offset: -2px;
+}
+
+.lab-mask-fit > img,
+.lab-mask-tone {
+  pointer-events: none;
+}
+
+.lab-mask[data-tool='pick'] {
+  cursor: crosshair;
+}
+
+.lab-mask-view[data-pan='true'],
+.lab-mask[data-tool='pan'] {
+  cursor: grab;
+}
+
+.lab-mask-view[data-dragging='true'] {
+  cursor: grabbing;
+}
+
+.lab-mask[data-tone-preview='true'] {
+  opacity: 0;
+}
+
+.lab-mask:not(:focus-visible) + .lab-pick-point,
+.lab-mask[data-tool='pan'] + .lab-brush {
+  opacity: 0;
+}
+
+.lab-pick-point {
+  width: 15px;
+  border-radius: 2px;
+}
+
+.lab-mask-zoom {
+  flex-wrap: wrap;
+}
+
+.lab-mask-zoom button[aria-pressed='true'] {
+  background: var(--lab-light);
+  color: var(--lab-dark);
+}
+
+.lab-pick-tools,
+.lab-pick-modes {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.lab-settings .lab-pick-note {
+  margin-top: 8px;
+  color: var(--lab-body);
+  font-size: 0.8125rem;
+}
+
+.lab-settings .lab-pick-sensitivity {
+  margin-top: 14px;
+}
+
+.lab-mask-actions {
+  margin-bottom: 12px;
+}
+
+.lab-mask-actions + .lab-prompt {
+  display: block;
+}

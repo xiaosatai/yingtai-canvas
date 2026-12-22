@@ -1,0 +1,32 @@
+#!/bin/sh
+set -eu
+umask 077
+PATH=/usr/bin:/bin:/usr/sbin:/sbin
+export PATH
+unset NODE_PATH NODE_OPTIONS STUDIO_ADMIN_NAME STUDIO_ADMIN_PASSWORD STUDIO_ORIGIN STUDIO_TRUST_PROXY STUDIO_COOKIE_SECURE STUDIO_DATA_DIR STUDIO_VIDEO_PUBLIC_ORIGIN STUDIO_ALLOW_8K
+export NODE_ENV=production
+cd -P "$(dirname "$0")"
+case "${1:-help}" in
+  start) mode=local ;;
+  check|backup|lan) mode=$1 ;;
+  help|--help|-h) echo '映台画布：./yingtai check（自检）| start（本机）| lan（私网）| backup（停机备份）'; exit 0 ;;
+  *) echo '未知操作，运行 ./yingtai help 查看用法。' >&2; exit 2 ;;
+esac
+if [ "$(uname -s)" != Linux ] || [ "$(uname -m)" != x86_64 ]; then
+  echo '需要 Linux x86_64（Intel / AMD），不适用于 ARM 或 macOS。' >&2
+  exit 1
+fi
+if [ ! -x runtime/bin/node ] || [ ! -x runtime/bin/ffmpeg ] || [ ! -x runtime/bin/ffprobe ]; then
+  echo '运行组件不完整或缺少执行权限，请使用 tar -xzf 完整解压原包。' >&2
+  exit 1
+fi
+if [ -r /proc/cpuinfo ] && ! grep -qw sse4_2 /proc/cpuinfo; then
+  echo '当前处理器未提供 SSE4.2，无法运行本包的 Sharp 图像处理组件。' >&2
+  exit 1
+fi
+if [ "$mode" = backup ] && { ! command -v tar >/dev/null || ! command -v gzip >/dev/null; }; then
+  echo '备份需要安装 tar 和 gzip。' >&2
+  exit 1
+fi
+export PATH="$PWD/runtime/bin:$PATH"
+exec ./runtime/bin/node deploy/portable/launch.mjs "$mode"

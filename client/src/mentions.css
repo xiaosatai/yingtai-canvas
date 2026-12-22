@@ -1,0 +1,111 @@
+.popup:has(.mention-editor) {
+  width: min(560px, 92vw);
+}
+.mention-editor {
+  display: grid;
+  gap: 8px;
+}
+.mention-heading {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mention-heading label {
+  font-weight: 600;
+}
+.mention-trigger {
+  gap: 6px;
+  min-height: 32px;
+}
+.mention-editor textarea {
+  width: 100%;
+  min-height: 96px;
+  resize: vertical;
+  line-height: 1.55;
+}
+.mention-hint {
+  color: var(--muted);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.mention-picker {
+  max-height: min(232px, 25dvh);
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 4px;
+}
+.mention-picker > p {
+  padding: 8px;
+  margin: 0;
+}
+.mention-group-name {
+  padding: 5px 8px 2px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.mention-choice,
+.mention-bound-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  border-radius: 7px;
+  padding: 4px 8px;
+}
+.mention-choice {
+  width: 100%;
+  min-height: 40px;
+  text-align: left;
+}
+.mention-choice:hover,
+.mention-choice[data-active='true'] {
+  color: var(--strong);
+  background: var(--wash);
+}
+.mention-choice img,
+.mention-bound img,
+.mention-bound-row > svg {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  object-fit: cover;
+  border-radius: 4px;
+  background: var(--canvas);
+}
+.mention-choice span,
+.mention-bound-row span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mention-choice b,
+.mention-bound-row b {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+.mention-bound {
+  max-height: min(132px, 20dvh);
+  overflow: auto;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.mention-bound-row {
+  background: var(--canvas);
+  margin-bottom: 4px;
+}
+.mention-bound-row > small {
+  color: var(--danger);
+  flex: none;
+}
+.mention-bound-row .tool {
+  margin-inline-start: auto;
+  flex: none;
+}
+.mention-actions {
+  gap: 8px;
+  margin-top: 8px;
+}

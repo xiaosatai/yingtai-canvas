@@ -1,0 +1,150 @@
+.popup:has(.split-form) {
+  width: min(704px, 94vw);
+  max-height: 90dvh;
+}
+.split-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.42fr);
+  gap: 21px 24px;
+  align-items: start;
+  font-size: 0.875rem;
+}
+.split-source img {
+  display: block;
+  width: 100%;
+  height: 209px;
+  border-radius: 8px;
+  background: var(--pale);
+  object-fit: contain;
+}
+.split-source strong {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  margin: 12px 0 3px;
+}
+.split-form p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.65;
+  font-size: 0.82rem;
+}
+.split-form p.warning {
+  color: var(--danger);
+}
+.split-source p {
+  margin-top: 12px;
+}
+.split-form fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  display: grid;
+  gap: 13px;
+}
+.split-brand {
+  gap: 8px;
+}
+.split-brand > svg {
+  color: var(--strong);
+}
+.split-brand small,
+.split-list small {
+  margin-left: auto;
+}
+.split-auto {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: var(--pale);
+  border-radius: 9px;
+  padding: 15px 14px;
+}
+.split-auto svg {
+  flex: none;
+  color: var(--strong);
+}
+.split-auto strong {
+  display: block;
+  margin-bottom: 5px;
+}
+.split-add {
+  color: var(--strong);
+  font-size: 0.81rem;
+  gap: 4px;
+}
+.split-add svg {
+  width: 15px;
+}
+.split-list {
+  display: grid;
+  gap: 6px;
+}
+.split-list > .row {
+  gap: 4px;
+}
+.split-list > .row:first-child {
+  padding: 0 8px 5px 0;
+  gap: 10px;
+}
+.split-list b {
+  min-width: 19px;
+  font-weight: 500;
+  text-align: center;
+  color: var(--muted);
+}
+.studio .split-list input {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 9px;
+  font-size: 0.84rem;
+}
+.split-list .tool {
+  width: 27px;
+  height: 30px;
+}
+.split-list .tool svg {
+  width: 16px;
+}
+.split-suggestions {
+  gap: 5px;
+}
+.split-suggestions button {
+  color: var(--strong);
+  font-size: 0.77rem;
+  background: var(--pale);
+  padding: 5px 8px;
+  border-radius: 5px;
+}
+.split-suggestions button:not(:disabled):hover {
+  background: var(--wash);
+}
+.split-footer {
+  grid-column: 1/-1;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  gap: 12px;
+}
+.split-footer .btn {
+  flex: none;
+}
+@media (max-width: 635px) {
+  .split-form {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .split-source img {
+    width: 72px;
+    height: 60px;
+    float: left;
+    margin-right: 12px;
+  }
+  .split-source p {
+    display: none;
+  }
+  .split-form .split-source strong {
+    margin-top: 7px;
+  }
+}

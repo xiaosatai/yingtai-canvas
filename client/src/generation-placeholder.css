@@ -1,0 +1,66 @@
+.generation-placeholder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  border: calc(1px * var(--inv)) dashed var(--control-line);
+  border-radius: calc(6px * var(--inv));
+  background: var(--pale);
+  color: var(--ink);
+  pointer-events: none;
+  user-select: none;
+}
+
+.generation-placeholder:is([data-generation-state='running'], [data-generation-state='ready']) {
+  border-color: var(--ring);
+  background: color-mix(in oklch, var(--pale) 72%, var(--wash));
+}
+
+.generation-placeholder__state {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%) scale(var(--inv));
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: max-content;
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.generation-placeholder__state--compact {
+  padding: 2px;
+}
+
+.generation-placeholder__state svg {
+  color: var(--strong);
+}
+
+.generation-placeholder__state small {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-generation-state='running'] .generation-placeholder__state svg {
+  animation: generation-placeholder-turn 1.35s linear infinite;
+}
+
+@keyframes generation-placeholder-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-generation-state='running'] .generation-placeholder__state svg {
+    animation: none;
+  }
+}

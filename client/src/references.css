@@ -1,0 +1,475 @@
+.studio .pick-start,
+.studio .ref-add {
+  font-size: 0.8125rem;
+  padding: 6px 9px;
+  gap: 4px;
+  min-height: 33px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  flex: none;
+  color: var(--strong);
+  background: var(--surface);
+}
+.pick-start:hover,
+.studio .ref-add:hover {
+  background: var(--wash);
+}
+.studio .pick-start svg,
+.studio .ref-add svg {
+  width: 16px;
+  height: 16px;
+}
+.ref-tray {
+  margin: -3px 0 9px;
+  gap: 7px;
+  min-height: 34px;
+  font-size: 0.78rem;
+}
+.ref-caption {
+  color: var(--muted);
+  white-space: nowrap;
+}
+.ref-sequence {
+  flex: 1;
+  min-width: 0;
+  gap: 5px;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--control-line) transparent;
+  padding: 2px;
+  white-space: nowrap;
+}
+.ref-chip {
+  flex: none;
+  gap: 0;
+  padding: 2px 3px;
+  border-radius: 7px;
+  background: var(--pale);
+  border: 1px solid var(--line);
+}
+.ref-chip[draggable='true'] {
+  cursor: grab;
+}
+.ref-chip.ref-over {
+  border-color: var(--ring);
+  background: var(--wash);
+}
+.ref-chip img {
+  width: 29px;
+  height: 29px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+.ref-mention {
+  padding-right: 4px;
+  gap: 5px;
+  font-size: 0.78125rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.ref-mention:hover {
+  color: var(--strong);
+}
+.ref-chip .tool {
+  width: 21px;
+  height: 25px;
+  border-radius: 4px;
+}
+.ref-chip .tool svg {
+  width: 14px;
+  height: 14px;
+}
+.ref-chip .tool:hover {
+  background: var(--surface);
+  color: var(--primary);
+}
+.ref-tray > .tool {
+  width: 24px;
+  height: 28px;
+}
+.ref-tray > .tool svg {
+  width: 15px;
+  height: 15px;
+}
+.composer:has(.ref-tray) .entry {
+  min-height: 48px;
+}
+.composer:has(.ref-tray) .entry textarea {
+  line-height: 1.4;
+}
+.pick-bar {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 10px 8px 15px;
+  gap: 12px;
+  max-width: 96%;
+  width: max-content;
+  z-index: var(--layer-fly);
+}
+.pick-bar > svg {
+  color: var(--strong);
+}
+.pick-bar > span {
+  font-size: 0.85rem;
+  font-weight: 600;
+  max-width: 28vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pick-bar small {
+  font-weight: 400;
+  line-height: 1.4;
+}
+.pick-bar button {
+  font-size: 0.8125rem;
+  flex: none;
+}
+.studio .input-badge {
+  position: absolute;
+  top: calc(8px * var(--inv));
+  left: calc(8px * var(--inv));
+  background: var(--primary);
+  color: var(--on-primary);
+  transform: scale(var(--inv));
+  transform-origin: top left;
+  font-size: 0.75rem;
+  font-weight: 650;
+  padding: 3px 8px;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px var(--surface);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.studio .piece.has-ref:not(.picked)::after {
+  box-shadow: 0 0 0 calc(1.6px * var(--inv)) var(--ring);
+}
+.studio .piece.has-ref.traced::after {
+  box-shadow:
+    0 0 0 calc(3px * var(--inv)) var(--ring),
+    0 0 0 calc(7px * var(--inv)) var(--wash);
+}
+.studio .stage:has(.wires path[data-type]) .piece-title span,
+.studio .stage:has(.wires path[data-type]) .piece-title small,
+.studio .stage:has(.wires path[data-type]) .piece-title svg {
+  background: var(--canvas);
+  box-shadow: 0 0 0 3px var(--canvas);
+  border-radius: 2px;
+}
+.world .wires .ref-port-label {
+  pointer-events: all;
+  cursor: pointer;
+  stroke: none;
+}
+.ref-port-label rect {
+  fill: var(--surface);
+  stroke: var(--ring);
+  stroke-width: 1px;
+}
+.ref-port-label text {
+  fill: var(--strong);
+  font-weight: 600;
+  font-size: 12px;
+}
+.ref-port-label .port-remove {
+  display: none;
+  font-size: 18px;
+}
+.ref-port-label:has(.port-remove):hover .port-number {
+  display: none;
+}
+.ref-port-label:has(.port-remove):hover rect {
+  stroke: var(--danger);
+}
+.ref-port-label:hover .port-remove {
+  display: block;
+  fill: var(--danger);
+}
+.studio .piece:has(.note-paper) .input-badge {
+  top: auto;
+  bottom: calc(100% + 5px * var(--inv));
+  left: 0;
+  transform-origin: bottom left;
+}
+.studio .piece.ref-receiver::after {
+  outline: calc(2px * var(--inv)) dashed var(--ring);
+  outline-offset: calc(4px * var(--inv));
+}
+.stage.choosing .piece {
+  cursor: copy;
+}
+.stage.choosing .piece.has-ref {
+  cursor: pointer;
+}
+.stage.choosing .ref-receiver {
+  cursor: default;
+}
+.stage.choosing .draft-card button,
+.stage.choosing .handle {
+  pointer-events: none;
+  visibility: hidden;
+}
+.world .wires path[data-type='history'] {
+  stroke: var(--muted);
+  stroke-dasharray: calc(5px * var(--inv)) calc(5px * var(--inv));
+  stroke-width: calc(1.3px * var(--inv));
+}
+.world .wires path[data-type='generation'] {
+  stroke: var(--ring);
+  stroke-dasharray: calc(5px * var(--inv)) calc(4px * var(--inv));
+  stroke-width: calc(1.75px * var(--inv));
+  pointer-events: none;
+}
+.world .wires path[data-type='input'],
+.world .wires path.drag-wire {
+  stroke-width: calc(2px * var(--inv));
+  stroke: var(--ring);
+}
+.wire-hit {
+  stroke: transparent;
+  stroke-width: calc(16px * var(--inv));
+  fill: none;
+}
+.wire-edit .wire-hit {
+  pointer-events: stroke;
+  cursor: pointer;
+}
+.wire-halo {
+  stroke: var(--ring);
+  stroke-width: calc(10px * var(--inv));
+  opacity: 0;
+  stroke-linecap: round;
+}
+.wire-edit .wire-route:hover .wire-halo {
+  opacity: 0.13;
+}
+.studio .world .wire-route.wire-selected .wire-halo {
+  opacity: 0.23;
+}
+.studio .world .wire-route.wire-selected path[data-type],
+.studio .world .wire-edit .wire-route:hover path[data-type] {
+  stroke: var(--primary);
+  stroke-width: calc(3px * var(--inv));
+  opacity: 1 !important;
+}
+.wire-cut {
+  display: none;
+  cursor: pointer;
+  stroke: none;
+  color: var(--ink);
+}
+.wire-edit .wire-route:is(:hover, .wire-selected) .wire-cut {
+  display: block;
+  pointer-events: all;
+}
+.wire-cut circle {
+  fill: var(--surface);
+  stroke: var(--ring);
+  stroke-width: 1.25;
+}
+.wire-cut svg {
+  pointer-events: none;
+  transform: none;
+}
+.wire-cut circle:hover {
+  stroke: var(--danger);
+  fill: var(--danger);
+}
+.wire-cut:has(circle:hover) {
+  color: var(--on-danger);
+}
+.studio .piece[data-wire-end]::after {
+  outline: calc(1.5px * var(--inv)) dashed var(--ring);
+  outline-offset: calc(2px * var(--inv));
+}
+.wire-count {
+  position: absolute;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 550;
+  font-size: 0.75rem;
+  padding: 4px 8px;
+  border-radius: 5px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.wire-toolbar {
+  position: absolute;
+  z-index: 5;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 12px;
+  padding: 8px 9px 8px 14px;
+  max-width: 96%;
+  width: max-content;
+  white-space: nowrap;
+}
+.wire-toolbar > svg {
+  color: var(--primary);
+}
+.wire-toolbar strong {
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+.wire-toolbar button {
+  font-size: 0.8125rem;
+}
+.wire-toolbar kbd {
+  padding: 1px 4px;
+  border-color: currentColor;
+  font-size: 0.7rem;
+  opacity: 0.88;
+}
+.wire-toolbar small {
+  display: block;
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+@container (max-width:515px) {
+  .wire-toolbar > svg,
+  .wire-toolbar small,
+  .wire-toolbar kbd {
+    display: none;
+  }
+  .wire-toolbar {
+    gap: 5px;
+  }
+}
+.studio .piece .source-port {
+  display: none;
+  top: 50%;
+  left: calc(100% + 8px * var(--inv));
+  width: 15px;
+  height: 15px;
+  box-shadow: 0 0 0 2px var(--surface);
+  background: var(--surface);
+  border: 2px solid var(--ring);
+  cursor: crosshair;
+}
+.source-port::before {
+  content: '';
+  position: absolute;
+  inset: -10px;
+}
+.source-port::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  background: var(--ring);
+  border-radius: 50%;
+}
+.studio .piece:hover .source-port,
+.studio .piece .source-port.port-show {
+  display: block;
+}
+.studio .piece .source-port:hover {
+  background: var(--wash);
+  box-shadow: 0 0 0 4px var(--wash);
+}
+.studio .piece .draft-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0.55em;
+  text-align: center;
+  background: var(--surface);
+  border: calc(1px * var(--inv)) dashed var(--control-line);
+  border-radius: 0.5em;
+  padding: 1.05em;
+  height: 100%;
+  overflow: hidden;
+  color: var(--ink);
+}
+.draft-card svg {
+  color: var(--strong);
+}
+.draft-card span {
+  color: var(--muted);
+  font-size: 0.83em;
+}
+.draft-card strong {
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.draft-card button {
+  margin-top: 0.3em;
+  gap: 0.45em;
+  padding: 0.5em 0.85em;
+  font-size: 0.91em;
+  border-radius: 0.44em;
+  background: var(--wash);
+  color: var(--strong);
+}
+.draft-card button:hover {
+  outline: 1px solid var(--ring);
+}
+.studio .action-strip {
+  width: max-content;
+  scrollbar-width: thin;
+}
+.studio .stage-wrap:has(.ref-tray) .toast {
+  bottom: 211px;
+}
+.stage-wrap:has(.pick-bar) .rail {
+  display: none;
+}
+.stage-wrap:has(.pick-bar) .action-strip {
+  display: none;
+}
+.reference-key {
+  display: flex;
+  gap: 14px;
+  font-size: 0.78125rem;
+  color: var(--muted);
+}
+.reference-key span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.reference-key span::before {
+  content: '';
+  width: 22px;
+  border-top: 2px solid var(--ring);
+}
+.reference-key span:last-child::before {
+  border-top: 1.5px dashed var(--muted);
+}
+@container (max-width:1010px) {
+  .studio .stage-wrap:has(.ref-tray) .toast {
+    bottom: 248px;
+  }
+}
+@container (max-width:680px) {
+  .ref-caption,
+  .pick-bar > svg {
+    display: none;
+  }
+  .pick-bar {
+    gap: 6px;
+    padding: 6px;
+  }
+  .pick-bar > span {
+    max-width: 38vw;
+  }
+  .studio .ref-tray {
+    gap: 4px;
+  }
+  .studio .pick-start {
+    font-size: 0.75rem;
+    padding: 5px;
+  }
+  .ref-chip .tool {
+    width: 23px;
+  }
+  .studio .pick-start svg {
+    display: none;
+  }
+}

@@ -1,0 +1,14 @@
+# Optional: ONLY inside a dedicated TLS server on the same host as the portable app.
+# Drop unneeded paths; do not make the entire application publicly reachable.
+location ~ "^/api/video-reference/[a-f0-9]{64}\.jpg$" {
+    limit_except GET { deny all; }
+    if ($args != "") { return 404; }
+    access_log off;
+    proxy_cache off;
+    proxy_pass_request_headers off;
+    proxy_pass_request_body off;
+    proxy_set_header Host 127.0.0.1:17425;
+    proxy_set_header Content-Length "";
+    proxy_pass http://127.0.0.1:17425;
+}
+location / { return 404; }

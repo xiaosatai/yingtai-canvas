@@ -1,0 +1,108 @@
+.note-paper,
+.note-swatch {
+  --note-tint: var(--canvas);
+  --note-fill: color-mix(in oklab, var(--surface) 69%, var(--note-tint));
+  --note-edge: color-mix(in oklab, var(--note-fill) 73%, var(--ink));
+  background-color: var(--note-fill);
+  color: var(--ink);
+  border-color: var(--note-edge);
+}
+.note-paper[data-tone='auto'],
+.note-swatch[data-tone='auto'] {
+  --note-fill: var(--surface);
+  --note-edge: color-mix(in oklab, var(--line) 76%, var(--muted));
+}
+.note-paper[data-tone='yellow'],
+.note-swatch[data-tone='yellow'] {
+  --note-tint: oklch(0.855 0.178 96);
+}
+.note-paper[data-tone='blue'],
+.note-swatch[data-tone='blue'] {
+  --note-tint: oklch(0.733 0.14 247);
+}
+.note-paper[data-tone='rose'],
+.note-swatch[data-tone='rose'] {
+  --note-tint: oklch(0.77 0.144 8);
+}
+.note-paper[data-tone='green'],
+.note-swatch[data-tone='green'] {
+  --note-tint: oklch(0.797 0.15 158);
+}
+.note-paper {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.note-paper text {
+  white-space: pre;
+  text-rendering: geometricPrecision;
+}
+.note-colors {
+  display: flex;
+  flex: none;
+  align-items: center;
+  padding-inline: 3px;
+}
+.note-option {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 30px;
+  min-height: 34px;
+  padding: 0 5px;
+  border-radius: 7px;
+}
+.note-option input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.note-swatch {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-style: solid;
+  border-width: 1px;
+  border-radius: 5px;
+  pointer-events: none;
+}
+.note-swatch[data-tone='auto'] {
+  width: auto;
+  min-width: 40px;
+  padding-inline: 5px;
+  font-size: 0.75rem;
+  line-height: 1;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.note-option .note-swatch svg {
+  width: 14px;
+  height: 14px;
+}
+.note-option input:checked + .note-swatch {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+.note-option:has(input:enabled):hover {
+  background: var(--wash);
+}
+.note-option:has(input:focus-visible) {
+  outline: 2px solid var(--ring);
+  outline-offset: -1px;
+}
+.note-option input:disabled {
+  cursor: default;
+}
+.note-option input:disabled + .note-swatch {
+  opacity: 0.5;
+}
+@media (pointer: coarse) {
+  .note-option {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}

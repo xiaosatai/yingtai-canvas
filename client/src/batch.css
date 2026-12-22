@@ -1,0 +1,135 @@
+.popup:has(.batch-review) {
+  width: min(620px, 95vw);
+  max-height: 92dvh;
+}
+.batch-review {
+  display: grid;
+  gap: 12px;
+  font-size: 0.875rem;
+  min-width: 0;
+}
+.batch-review > .row {
+  gap: 9px;
+}
+.batch-review .soft {
+  font-size: 0.8rem;
+  white-space: nowrap;
+  color: var(--strong);
+}
+.batch-common {
+  color: var(--strong);
+  background: var(--wash);
+  font-size: 0.79rem;
+  padding: 8px 12px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.batch-common > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 116px;
+}
+.batch-common img {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+.batch-list {
+  max-height: 47dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+}
+.batch-entry {
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  min-width: 0;
+}
+.batch-entry[data-selected='true'] {
+  border-color: color-mix(in srgb, var(--ring) 52%, var(--line));
+}
+.batch-entry > label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  cursor: pointer;
+  min-width: 0;
+}
+.batch-entry > label > span {
+  display: flex;
+  gap: 9px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.batch-entry > label > span > span {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.batch-entry b {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  margin-left: auto;
+}
+.batch-entry > small,
+.batch-entry > details,
+.batch-issue {
+  display: block;
+  margin: 7px 0 0 25px;
+}
+.batch-entry summary {
+  display: block;
+  cursor: pointer;
+  color: var(--ink);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  font-size: 0.825rem;
+}
+.batch-entry summary::before {
+  content: '›';
+  display: inline-block;
+  margin-right: 6px;
+  color: var(--muted);
+}
+.batch-entry details[open] summary::before {
+  transform: rotate(90deg);
+}
+.batch-entry p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.82rem;
+  line-height: 1.65;
+  background: var(--pale);
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin: 6px 0;
+}
+.batch-entry .batch-issue {
+  display: flex;
+  color: var(--danger);
+  font-size: 0.8rem;
+}
+.batch-issue button {
+  margin-left: auto;
+}
+.batch-total {
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+}
+.batch-total small {
+  display: block;
+  margin-top: 6px;
+}
+.batch-total button {
+  flex: none;
+}
