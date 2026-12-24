@@ -136,7 +136,8 @@ def build(temp, out, version, linux, title, cache):
         video = re.sub('```nginx.*?```', '参见同目录 relay.nginx.conf.example（一体版，端口 17425）。', video, flags=re.S)
         video = video.split('旧部署仍可用')[0] + '\n\n### 私有对象存储' + video.split('### 私有对象存储')[1]
         add('视频参考图说明.txt', video.strip().encode())
-        add('package.json', b'{"name":"yingtai-canvas","private":true,"type":"module"}\n')
+        add('LICENSE', (ROOT / 'LICENSE').read_bytes())
+        add('package.json', b'{"name":"yingtai-canvas","private":true,"license":"MIT","type":"module"}\n')
         files = subprocess.check_output(['git', 'ls-files', '-z', 'server/src', 'server/samples', 'shared'], cwd=ROOT)
         for name in sorted(files.decode().strip('\0').split('\0')) + ['client/lan-access.ts']:
             require(name.endswith(('.ts', '.webp')), name)
